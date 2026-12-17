@@ -14,6 +14,8 @@ const store=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch
 const fmt=n=>Math.round(n).toLocaleString('fr-CA');
 const tot=d=>S.c[d].reduce((a,k)=>{a.c+=R[k].cal;a.p+=R[k].p;return a},{c:0,p:0});
 const has=d=>S.c[d].some(k=>k!=='no');
+// Étiquette « aussi Mar · Jeu » : le même plat est déjà prévu ces jours-là (ingrédients partagés).
+const also=(k,d)=>{const ds=DN.filter((_,x)=>x!==d&&S.c[x].includes(k)).map(n=>n.slice(0,3));return ds.length?'<span class="also">aussi '+ds.join(' · ')+'</span>':''};
 const inShop=(d,j)=>!!S.sel[d]&&S.c[d][j]!=='no'&&!S.skip[d+'-'+j];
 const SH=['Déj','Dîner','Souper','Collation','Extra'];
 let tt;
@@ -40,8 +42,8 @@ function renderDay(){
  $('main').innerHTML='<p class="tip">Ajoute seulement les repas que tu vas manger. Le point vert sous un jour veut dire qu’il a des repas.</p>'+
  SL.map(([lab,opts],j)=>{const k=S.c[d][j],r=R[k],id=d+'-'+j,open=!!S.o[id]&&k!=='no',pk=S.pk===id,L=lab.replace(' (optionnel)','');
   if(k==='no')return '<article class="meal'+(j===4?' extra':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+L+'</div>'+(pk?'<div class="nums">Choisis un repas :</div>':'<button class="add" data-a="'+id+'">+ Ajouter '+(j===4?'un extra':(j===3?'une ':'un ')+L.toLowerCase())+'</button>')+'</div>'+(pk?'<button class="x" data-a="'+id+'" aria-label="Fermer">✕</button>':'')+'</div>'+
-   (pk?'<div class="pick">'+opts.filter(o=>o!=='no').map(o=>'<button data-p="'+d+'|'+j+'|'+o+'"><b>'+R[o].n+'</b><span>'+R[o].cal+' cal · '+R[o].p+' g prot · '+R[o].tm+'</span></button>').join('')+'</div>':'')+'</article>';
-  return '<article class="meal'+(j===4?' extra':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+L+'</div><h3>'+r.n+'</h3><div class="nums"><b>'+r.cal+'</b> cal · <b>'+r.p+' g</b> prot · '+r.tm+'</div></div><button class="open" data-o="'+id+'" aria-expanded="'+open+'">'+(open?'Fermer':'Recette')+'</button><button class="x" data-p="'+d+'|'+j+'|no" aria-label="Enlever '+r.n+'">✕</button></div>'+
+   (pk?'<div class="pick">'+opts.filter(o=>o!=='no').map(o=>'<button data-p="'+d+'|'+j+'|'+o+'"><b>'+R[o].n+'</b><span>'+R[o].cal+' cal · '+R[o].p+' g prot · '+R[o].tm+'</span>'+also(o,d)+'</button>').join('')+'</div>':'')+'</article>';
+  return '<article class="meal'+(j===4?' extra':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+L+'</div><h3>'+r.n+'</h3><div class="nums"><b>'+r.cal+'</b> cal · <b>'+r.p+' g</b> prot · '+r.tm+'</div>'+also(k,d)+'</div><button class="open" data-o="'+id+'" aria-expanded="'+open+'">'+(open?'Fermer':'Recette')+'</button><button class="x" data-p="'+d+'|'+j+'|no" aria-label="Enlever '+r.n+'">✕</button></div>'+
   (open?recBox(r):'')+'</article>'}).join('')+
  '<p class="foot">Chiffres approximatifs. Pèse-toi 1 fois par semaine, à jeun, pour voir si ça descend. Les recettes de ton menu sont aussi dans la page Recettes, en haut.</p>';
 }

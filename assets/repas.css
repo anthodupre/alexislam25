@@ -99,3 +99,4 @@ h3{margin:0;font:700 19px/1.2 Archivo,sans-serif}
 .pick button b{display:block;font-size:15px}
 .pick button span{font-size:13px;color:var(--mute)}
 .x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-size:18px;color:var(--mute)}
+.also{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(46,204,113,.15);color:var(--ok);font-size:12px;font-weight:600}.pick .also{display:block;width:fit-content}
