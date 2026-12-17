@@ -100,3 +100,8 @@ h3{margin:0;font:700 19px/1.2 Archivo,sans-serif}
 .pick button span{font-size:13px;color:var(--mute)}
 .x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-size:18px;color:var(--mute)}
 .also{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;background:rgba(46,204,113,.15);color:var(--ok);font-size:12px;font-weight:600}.pick .also{display:block;width:fit-content}
+.nextg{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:14px;line-height:1.35}
+.gbar2{display:flex;gap:8px;margin:14px 0 4px}.gbar2 .pill{text-align:center;margin:0}
+.gi small,.fr small{display:block;font-size:12px;color:var(--mute);margin-top:2px}.gi small.frz{color:#2b8fd6}
+.done{width:100%;min-height:54px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;margin:10px 0 18px}.done:disabled{opacity:.45}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:6px}.fr.warn2{border-color:var(--acc)}

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/repas.css?v=5">
+<link rel="stylesheet" href="../assets/repas.css?v=6">
 </head>
 <body>
 <nav class="site" aria-label="Sections"><a href="../training/">Training</a><a href="../repas/" aria-current="page">Meal prep</a><a href="../recettes/">Recettes</a><a href="https://claude.ai/artifact/Jo8KAyqgJQ3hpcY75VC1e9">Suivi</a></nav>
@@ -29,7 +29,8 @@
   </div>
   <p class="sub">Cible : 1 800 cal et 170 g de protéines par jour.</p>
   <ol class="steps" id="steps"><li data-s="1">Choisis tes repas</li><li data-s="2">Coche les jours à acheter</li><li data-s="3">Fais ton épicerie</li></ol>
-  <div class="tabs" role="tablist">
+  <div class="nextg" id="nextG" hidden></div>
+<div class="tabs" role="tablist">
     <button role="tab" id="tR" aria-selected="true">Repas</button>
     <button role="tab" id="tG" aria-selected="false">Épicerie</button>
   </div>
@@ -51,11 +52,13 @@
     <button class="pill" id="allOn">Tout cocher (repas et épicerie)</button>
     <button class="pill" id="allRand">Choisir au hasard pour toute la semaine</button>
     <button class="pill" id="allOff">Tout remettre à zéro</button>
+<button class="pill" id="devDay">Avancer d’un jour (test du frigo)</button>
+<button class="pill" id="devFr">Vider le frigo et revenir à aujourd’hui</button>
     <button class="pill" id="devExit">Quitter le mode DEV</button>
   </div>
   <button class="pill" id="closeOv" style="text-align:center;margin-top:14px">Fermer</button>
 </div></div>
-<script src="../assets/recettes-data.js?v=5" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="../assets/recettes-data.js?v=6" defer></script>
+<script src="app.js?v=6" defer></script>
 </body>
 </html>
