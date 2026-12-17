@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Recettes · 44 recettes protéinées</title>
+<meta name="description" content="44 recettes pour 1 portion : déjeuners, dîners, soupers et collations, avec calories, protéines, ingrédients et étapes.">
+<meta name="theme-color" content="#0b4f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/repas.css">
+</head>
+<body>
+<nav class="site" aria-label="Sections"><a href="../training/">Training</a><a href="../repas/">Meal prep</a><a href="../recettes/" aria-current="page">Recettes</a></nav>
+<header class="top"><div class="wrap">
+  <div class="bar1">
+    <h1>Recettes<span class="god" id="godTag" hidden>DEV</span></h1>
+    <button class="ib" id="saveBtn">Sauvegarder</button>
+    <button class="ib" id="setBtn" aria-label="Paramètres">⚙</button>
+  </div>
+  <p class="sub">44 recettes pour 1 portion, avec les quantités et les étapes. Pour les mettre dans ton menu, va dans Meal prep.</p>
+  <input class="search" id="q" type="search" placeholder="Chercher : poulet, saumon, tofu…" aria-label="Chercher une recette" autocomplete="off">
+  <nav class="chips" id="chips" aria-label="Sauter à"></nav>
+</div></header>
+<main id="main"><p class="tip">Chargement…</p></main>
+<div class="toast" id="toast" role="status">Sauvegardé</div>
+<div class="ov" id="ov" hidden><div class="panel" role="dialog" aria-label="Paramètres">
+  <h2>Paramètres</h2>
+  <p class="tip">Les recettes que tu gardes ouvertes sont retenues sur cet appareil, dans ce navigateur.</p>
+  <button class="pill" id="closeAll">Fermer toutes les recettes</button>
+  <button class="pill" id="devBtn">DEV</button>
+  <div id="devArea" hidden>
+    <div class="devbox"><input id="devCode" placeholder="Code" autocomplete="off" autocapitalize="characters" aria-label="Code DEV"><button class="pill" id="devOk" style="width:auto;margin:0">OK</button></div>
+    <p class="msg" id="devMsg"></p>
+  </div>
+  <div id="devTools" hidden>
+    <p class="msg">Mode test activé.</p>
+    <button class="pill" id="openAll">Ouvrir les 44 recettes</button>
+    <button class="pill" id="resetAll">Tout remettre à zéro</button>
+    <button class="pill" id="devExit">Quitter le mode DEV</button>
+  </div>
+  <button class="pill" id="closeOv" style="text-align:center;margin-top:14px">Fermer</button>
+</div></div>
+<script src="../assets/recettes-data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

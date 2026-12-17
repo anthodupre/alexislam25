@@ -6,8 +6,16 @@
   No zoom, no sideways sliding: the page must stay exactly screen-wide.
 - The owner has no coding experience: explain steps one at a time, in plain words.
 - Push to `main` to publish (the site updates about a minute later).
-- DEV code: BURGER.
-- `index.html` : « Dupes vs originaux », un seul fichier. 120 dupes de La Fontaine (49,99 $) comparés au prix des vrais parfums au Canada.
-  Données dans le tableau `D` (marque, nom, prix, format, no du dupe, vérifié 0/1, note) et descriptions dans `F` (par no).
-  Réglages (roue dentée) : thème Auto/Clair/Sombre + bouton DEV (BURGER) : vérifications des données et prix du dupe de test.
-- L'ancien outil `/dameur/` a été retiré (il reste dans l'historique git, commit 2466197).
+- DEV code: BURGER (every page: gear button > DEV).
+
+## Site « Coach » (depuis le 17 déc. 2026)
+- `index.html` : accueil avec 3 liens. Petit menu Training / Meal prep / Recettes en haut de chaque page.
+- `training/` : Coach gym maison, 20 semaines, 100 % visuel. React 18 + htm, sans build. Code dans `training/app.js`.
+  Sauvegarde localStorage `coach-gym-v1`. Source d'origine : artifact claude.ai « Coach gym maison ».
+- `repas/` : meal prep (onglets Repas + Épicerie), JS simple. Sauvegarde localStorage `repas-semaine-v2`.
+- `recettes/` : les 44 recettes, recherche, ouvert/fermé gardé dans localStorage `recettes-v1`.
+- `assets/recettes-data.js` : données partagées par repas et recettes (épicerie `I`, catégories `CAT`, recettes `R`, choix `SL`).
+- `assets/repas.css` : style partagé repas + recettes. `assets/vendor/` : React, ReactDOM, htm hébergés ici (pas de CDN).
+- Tout est sauvegardé par appareil/navigateur, pas synchronisé entre le téléphone et l'ordi.
+- Retiré : l'ancienne page « Dupes vs originaux » et son icône flacon (dans l'historique git, commit a6ab976).
+  L'ancien outil `/dameur/` aussi (commit 2466197).

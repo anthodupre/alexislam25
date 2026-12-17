@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Training · Coach gym maison</title>
+<meta name="description" content="Coach gym maison : 20 semaines de musculation à la maison, montrées en images, avec minuteur de repos et journal des charges.">
+<meta name="theme-color" content="#141414">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/vendor/react-dom.min.js" as="script">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eeede8,#121315);--card:light-dark(#ffffff,#1c1d20);--ink:light-dark(#141414,#f1f0ea);--mute:light-dark(#8e8d88,#6f6f6a);--soft:light-dark(#5d5d5a,#a3a39d);--line:light-dark(#d9d8d1,#2e2f33);--eq:light-dark(#9b9a94,#5b5c60);--acc:#ff5a1f;--ok:light-dark(#1d7a46,#4ccf86)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.site{display:flex;gap:6px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:#141414}
+.site a{color:#fff;text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif;padding:11px 14px;border-radius:99px;white-space:nowrap}
+.site a[aria-current=page]{background:#ff5a1f}
+.site a:focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
+#app{max-width:560px;margin:0 auto;padding:14px 16px calc(env(safe-area-inset-bottom) + 110px)}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:40px}h2{font-size:30px}h3{font-size:22px}
+p{margin:.4em 0}
+.mute{color:var(--soft);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0}
+.hero{background:var(--acc);color:#fff;border-radius:20px;padding:18px;margin:12px 0}
+.hero .mute{color:rgba(255,255,255,.88)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+.hero button.pri{background:#141414;border-color:#141414}
+button.wide{width:100%}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select{font:16px Inter,system-ui,sans-serif;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
+.dots{display:flex;gap:6px;flex-wrap:wrap}.dot{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}.dot.on{background:currentColor}
+.weeks{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px;margin-top:10px}
+.wk{height:10px;border-radius:3px;background:rgba(255,255,255,.35)}.wk.on{background:#141414}.wk.ph{margin-left:4px}
+.fig{display:block;width:100%;height:auto}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;margin:10px 0}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:92px;text-align:center}
+.chip svg{width:44px;height:44px}
+.chip .v{font-family:"Barlow Condensed";font-weight:700;font-size:28px;line-height:1}
+.chip .l{font-size:12px;color:var(--soft)}
+.set{display:grid;grid-template-columns:48px minmax(0,1fr) 64px;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.num{width:44px;height:44px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-family:"Barlow Condensed";font-size:24px;font-weight:700}
+.stepper{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:6px;align-items:center}
+.stepper .val{text-align:center;font-family:"Barlow Condensed";font-weight:700;font-size:30px}
+.stepper button{font-size:26px;padding:0}
+.check{width:64px;height:52px;padding:0;font-size:26px}
+.check.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav.tabs button{border:0;background:none;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px}
+nav.tabs button svg{width:26px;height:26px}
+nav.tabs button.on{color:var(--acc)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);z-index:5}
+.foot .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:10px}
+.foot button{min-height:60px;font-size:30px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.74);display:flex;align-items:flex-end;z-index:10}
+.sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);text-align:center}
+.sheet .row button{font-size:20px}
+.tips{border-left:4px solid var(--acc);padding-left:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;z-index:20}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.move{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px;text-align:center;cursor:pointer}
+.move.done{border-color:var(--ok)}
+.move .v{font-family:"Barlow Condensed";font-weight:700;font-size:28px;line-height:1}
+.move .l{font-size:12px;color:var(--soft);min-height:18px}
+.thumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.thumbs div{background:rgba(255,255,255,.92);border-radius:12px;padding:2px}
+.wt{display:grid;grid-template-columns:56px minmax(0,1fr) 64px;gap:10px;align-items:center}
+.badge{border-radius:12px;height:52px;display:grid;place-items:center;font-family:"Barlow Condensed";font-weight:700;font-size:24px;color:#fff}
+.badge.up{background:var(--ok)}.badge.eq{background:var(--soft)}.badge.dn{background:#d33b2f}
+.feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.feel button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;min-height:140px;font-size:15px}.feel .d{font-family:"Barlow Condensed";font-size:22px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.trophy{width:160px;height:160px;display:block;margin:10px auto}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<nav class="site" aria-label="Sections"><a href="../training/" aria-current="page">Training</a><a href="../repas/">Meal prep</a><a href="../recettes/">Recettes</a></nav>
+<div id="app"><h1>Coach gym maison</h1><p class="mute">Chargement…</p></div>
+<script src="../assets/vendor/react.min.js" defer></script>
+<script src="../assets/vendor/react-dom.min.js" defer></script>
+<script src="../assets/vendor/htm.min.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

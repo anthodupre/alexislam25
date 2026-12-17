@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meal prep · Repas de la semaine</title>
+<meta name="description" content="Repas de la semaine : choisis tes repas jour par jour, vois tes calories et protéines, et la liste d'épicerie pour une personne se calcule toute seule.">
+<meta name="theme-color" content="#0b4f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/svg+xml" href="../icons/favicon.svg">
+<link rel="apple-touch-icon" href="../icons/icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/repas.css">
+</head>
+<body>
+<nav class="site" aria-label="Sections"><a href="../training/">Training</a><a href="../repas/" aria-current="page">Meal prep</a><a href="../recettes/">Recettes</a></nav>
+<header class="top"><div class="wrap">
+  <div class="bar1">
+    <h1>Ta semaine de repas<span class="god" id="godTag" hidden>DEV</span></h1>
+    <button class="ib" id="saveBtn">Sauvegarder</button>
+    <button class="ib" id="setBtn" aria-label="Paramètres">⚙</button>
+  </div>
+  <p class="sub">Cible : 1 800 cal et 170 g de protéines par jour. Tu montes ton menu, tu coches les jours à acheter, l’épicerie se fait toute seule.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tR" aria-selected="true">Repas</button>
+    <button role="tab" id="tG" aria-selected="false">Épicerie</button>
+  </div>
+  <div id="heroArea"></div>
+</div></header>
+<main id="main"><p class="tip">Chargement…</p></main>
+<div class="toast" id="toast" role="status">Sauvegardé</div>
+<div class="ov" id="ov" hidden><div class="panel" role="dialog" aria-label="Paramètres">
+  <h2>Paramètres</h2>
+  <p class="tip">Tout est gardé sur cet appareil, dans ce navigateur. L’app sauvegarde aussi toute seule après chaque changement.</p>
+  <button class="pill" id="resetWeek">Nouvelle semaine : vider l’épicerie</button>
+  <button class="pill" id="devBtn">DEV</button>
+  <div id="devArea" hidden>
+    <div class="devbox"><input id="devCode" placeholder="Code" autocomplete="off" autocapitalize="characters" aria-label="Code DEV"><button class="pill" id="devOk" style="width:auto;margin:0">OK</button></div>
+    <p class="msg" id="devMsg"></p>
+  </div>
+  <div id="devTools" hidden>
+    <p class="msg">Mode test activé.</p>
+    <button class="pill" id="allOn">Tout cocher (repas et épicerie)</button>
+    <button class="pill" id="allRand">Choisir au hasard pour toute la semaine</button>
+    <button class="pill" id="allOff">Tout remettre à zéro</button>
+    <button class="pill" id="devExit">Quitter le mode DEV</button>
+  </div>
+  <button class="pill" id="closeOv" style="text-align:center;margin-top:14px">Fermer</button>
+</div></div>
+<script src="../assets/recettes-data.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
