@@ -21,7 +21,7 @@ const id=lab=>'g-'+norm(lab).replace(/[^a-z]/g,'');
 function render(){
  build();
  $('godTag').hidden=!S.dev;
- $('sub').textContent=ALL.length?(S.all?'Toutes les recettes (mode test).':'Les '+ALL.length+' recettes de ton menu, pour 1 portion, prêtes en 20 minutes ou moins. Elles restent là jusqu’à « Nouvelle semaine » dans Meal prep.'):'Rien de choisi encore dans ton menu.';
+ $('sub').textContent=ALL.length?(S.all?'Toutes les recettes (mode test).':(ALL.length===1?'La recette de ton menu, pour 1 portion, prête en 20 minutes ou moins. Elle reste là':'Les '+ALL.length+' recettes de ton menu, pour 1 portion, prêtes en 20 minutes ou moins. Elles restent là')+' jusqu’à « Nouvelle semaine » dans Meal prep.'):'Rien de choisi encore dans ton menu.';
  $('q').hidden=!ALL.length;
  if(!ALL.length){$('chips').innerHTML='';$('main').innerHTML='<p class="tip">Choisis tes repas dans <a href="../repas/">Meal prep</a> : leurs recettes vont apparaître ici.</p>';return}
  $('chips').innerHTML=GR.map(([lab,ks])=>'<a href="#'+id(lab)+'">'+lab+' · '+ks.length+'</a>').join('');
