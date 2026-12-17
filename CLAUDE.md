@@ -13,7 +13,7 @@
 - `training/` : Coach gym maison, 20 semaines, 100 % visuel. React 18 + htm, sans build. Code dans `training/app.js`.
   Sauvegarde localStorage `coach-gym-v1`. Source d'origine : artifact claude.ai « Coach gym maison ».
 - `repas/` : meal prep (onglets Repas + Épicerie), JS simple. Sauvegarde localStorage `repas-semaine-v2`.
-- `recettes/` : les 44 recettes, recherche, ouvert/fermé gardé dans localStorage `recettes-v1`.
+- `recettes/` : seulement les recettes du menu (lu dans `repas-semaine-v2`) jusqu’à « Nouvelle semaine », DEV peut montrer toutes les recettes, recherche, ouvert/fermé gardé dans localStorage `recettes-v1`.
 - `assets/recettes-data.js` : données partagées par repas et recettes (épicerie `I`, catégories `CAT`, recettes `R`, choix `SL`).
 - `assets/repas.css` : style partagé repas + recettes. `assets/vendor/` : React, ReactDOM, htm hébergés ici (pas de CDN).
 - Tout est sauvegardé par appareil/navigateur, pas synchronisé entre le téléphone et l'ordi.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Recettes · 44 recettes protéinées</title>
-<meta name="description" content="44 recettes pour 1 portion : déjeuners, dîners, soupers et collations, avec calories, protéines, ingrédients et étapes.">
+<title>Recettes de mon menu</title>
+<meta name="description" content="Les recettes de ton menu de la semaine, 20 min ou moins, pour 1 portion : déjeuners, dîners, soupers et collations, avec calories, protéines, ingrédients et étapes.">
 <meta name="theme-color" content="#0b4f5c">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,7 +27,7 @@
     <button class="ib" id="saveBtn">Sauvegarder</button>
     <button class="ib" id="setBtn" aria-label="Paramètres">⚙</button>
   </div>
-  <p class="sub">44 recettes pour 1 portion, avec les quantités et les étapes. Pour les mettre dans ton menu, va dans Meal prep.</p>
+  <p class="sub" id="sub">Les recettes de ton menu, prêtes en 20 minutes ou moins.</p>
   <input class="search" id="q" type="search" placeholder="Chercher : poulet, saumon, tofu…" aria-label="Chercher une recette" autocomplete="off">
   <nav class="chips" id="chips" aria-label="Sauter à"></nav>
 </div></header>
@@ -44,7 +44,8 @@
   </div>
   <div id="devTools" hidden>
     <p class="msg">Mode test activé.</p>
-    <button class="pill" id="openAll">Ouvrir les 44 recettes</button>
+    <button class="pill" id="openAll">Ouvrir les recettes affichées</button>
+    <button class="pill" id="showAll">Montrer toutes les recettes ou juste mon menu</button>
     <button class="pill" id="resetAll">Tout remettre à zéro</button>
     <button class="pill" id="devExit">Quitter le mode DEV</button>
   </div>

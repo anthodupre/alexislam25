@@ -37,7 +37,7 @@ function renderDay(){
   return '<article class="meal'+(j===4?' extra':'')+(sk&&S.sel[d]?' off':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+lab+(j<4?' · '+opts.length+' choix, glisse':'')+'</div><h3>'+r.n+'</h3>'+(k==='no'?'<div class="nums">'+(j===4?'Un extra si t’es sous 1 800 cal.':'Choisis-en un seulement si tu manges à ce moment-là.')+'</div>':'<div class="nums"><b>'+r.cal+'</b> cal · <b>'+r.p+' g</b> prot · '+r.tm+'</div>')+tg+'</div>'+(k==='no'?'':'<button class="open" data-o="'+id+'" aria-expanded="'+open+'">'+(open?'Fermer':'Voir la recette')+'</button>')+'</div>'+
   '<div class="opts">'+opts.map(o=>'<button data-p="'+d+'|'+j+'|'+o+'" aria-pressed="'+(o===k)+'"><b>'+R[o].n+'</b>'+(o==='no'?'0 cal':R[o].cal+' cal · '+R[o].p+' g')+'</button>').join('')+'</div>'+
   (open?recBox(r):'')+'</article>'}).join('')+
- '<p class="foot">Chiffres approximatifs. Pèse-toi 1 fois par semaine, à jeun, pour voir si ça descend. Toutes les recettes sont aussi dans l’onglet Recettes en haut.</p>';
+ '<p class="foot">Chiffres approximatifs. Pèse-toi 1 fois par semaine, à jeun, pour voir si ça descend. Les recettes de ton menu sont aussi dans la page Recettes, en haut.</p>';
 }
 function shop(){
  const q={};S.c.forEach((day,d)=>day.forEach((k,j)=>{if(!inShop(d,j))return;for(const [it,n] of Object.entries(R[k].g))q[it]=(q[it]||0)+n}));
@@ -55,7 +55,8 @@ function renderG(){
  '<div class="gbar" style="margin-top:14px"><span></span><button class="pill" id="gClear">Tout décocher</button></div>'+
  (all.length?L.map(g=>'<section class="grp"><h2>'+g[0]+'</h2>'+g[1].map(([k,s])=>{const on=!!S.g[k];return '<label class="gi'+(on?' on':'')+'"><input type="checkbox" data-g="'+k+'"'+(on?' checked':'')+'><span>'+s+'</span></label>'}).join('')+'</section>').join(''):'<p class="tip">Aucun repas coché pour ces jours-là.</p>')+'<p class="foot">Sauvegarde automatique, et le bouton Sauvegarder en haut.</p>';
 }
-const keep=f=>{const y=scrollY;f();changed();render();scrollTo(0,y)};
+// Garde la position des sliders (choix de repas, jours) quand on ouvre une recette ou qu'on choisit un repas.
+const keep=f=>{const y=scrollY,xs=[...document.querySelectorAll('.opts,#days')].map(e=>e.scrollLeft);f();changed();render();[...document.querySelectorAll('.opts,#days')].forEach((e,i)=>{if(xs[i]!=null)e.scrollLeft=xs[i]});scrollTo(0,y)};
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
  if(ds.d!=null){S.d=+ds.d;changed();render();scrollTo({top:0,behavior:'smooth'})}
@@ -72,7 +73,7 @@ $('saveBtn').onclick=()=>toast(store()?'Sauvegardé':'Sauvegarde impossible ici 
 $('setBtn').onclick=()=>{$('ov').hidden=false;$('devTools').hidden=!S.dev;$('devArea').hidden=true;$('devMsg').textContent=''};
 $('closeOv').onclick=()=>{$('ov').hidden=true};
 $('ov').onclick=e=>{if(e.target.id==='ov')$('ov').hidden=true};
-$('resetWeek').onclick=()=>{S.sel={};S.skip={};S.g={};changed();render();$('ov').hidden=true;toast('Épicerie vidée')};
+$('resetWeek').onclick=()=>{S.c=DEF.map(x=>x.slice());S.sel={};S.skip={};S.g={};S.o={};changed();render();$('ov').hidden=true;toast('Nouvelle semaine : tout est vide')};
 $('devBtn').onclick=()=>{if(S.dev){$('devTools').hidden=false;return}$('devArea').hidden=false;$('devCode').focus()};
 const tryCode=()=>{if($('devCode').value.trim().toUpperCase()==='BURGER'){S.dev=true;changed();$('devArea').hidden=true;$('devTools').hidden=false;$('devCode').value='';render()}else $('devMsg').textContent='Code invalide.'};
 $('devOk').onclick=tryCode;
