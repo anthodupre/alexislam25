@@ -21,7 +21,10 @@ h1{font:800 30px/1.05 Archivo,sans-serif;margin:0;flex:1}
 .days::-webkit-scrollbar{display:none}
 .days button{flex:none;scroll-snap-align:start;min-width:58px;min-height:58px;border-radius:14px;border:1px solid #ffffff40;background:none;color:#fff;font-weight:600;font-size:14px;line-height:1.2;padding:6px 8px}
 .days button small{display:block;font-weight:400;opacity:.8;font-size:13px}
-.days button[aria-current=true]{background:var(--acc);border-color:var(--acc)}
+.days button{position:relative}
+.days button[aria-current=true]{background:#fff;border-color:#fff;color:#0b4f5c}
+.days button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#4fd6a8}
+.days button:disabled{opacity:.35;cursor:default}
 .days button.full{border-color:#4fd6a8}
 .days button.full small{color:#9ff0d4}
 .hero{margin-top:14px}
@@ -72,7 +75,8 @@ h3{margin:0;font:700 19px/1.2 Archivo,sans-serif}
 .warn{background:#ffffff1f;border-radius:12px;padding:8px 12px;margin-top:10px;font-size:14px;color:#fff}
 .meal.extra{border-style:dashed}
 .tg{display:inline-block;margin-top:8px;min-height:36px;border-radius:99px;border:1.5px solid var(--ok);background:none;color:var(--ok);font-size:13px;font-weight:600;padding:4px 12px}
-.tg[aria-pressed=false]{border-color:var(--line);color:var(--mute);text-decoration:line-through}
+.tg[aria-pressed=true]{background:var(--ok);color:#fff}
+.tg[aria-pressed=false]{border-color:var(--line);color:var(--mute);text-decoration:line-through;background:none}
 .meal.off h3{color:var(--mute)}
 .dayrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-bottom:6px}
 .dayrow b{width:80px}.tgs{display:flex;gap:6px;flex-wrap:wrap;flex:1}.tgs .tg{margin:0;min-height:40px}
@@ -81,3 +85,17 @@ h3{margin:0;font:700 19px/1.2 Archivo,sans-serif}
 .search{width:100%;font-size:16px;min-height:48px;border-radius:12px;border:0;padding:0 14px;margin-top:4px;background:#fff;color:#11201f}
 .bk{scroll-margin-top:12px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Les 3 étapes, le bouton « + Ajouter » et la liste de choix */
+.steps{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 12px;counter-reset:st}
+.steps li{flex:1;counter-increment:st;font-size:12.5px;line-height:1.25;color:#cfe6e6;background:#00000026;border-radius:10px;padding:6px 8px}
+.steps li::before{content:counter(st);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#ffffff30;color:#fff;font-weight:700;font-size:11px;margin-right:5px}
+.steps li.cur{background:#fff;color:#0b4f5c;font-weight:600}
+.steps li.cur::before{background:var(--acc)}
+.steps li.ok::before{content:"✓";background:#4fd6a8;color:#08262d}
+.add{width:100%;min-height:48px;border:1.5px dashed var(--line);border-radius:12px;background:none;font-weight:600;color:var(--ok);margin-top:8px}
+.pick{display:grid;gap:6px;padding:0 14px 14px}
+.pick button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;min-height:48px;color:inherit}
+.pick button b{display:block;font-size:15px}
+.pick button span{font-size:13px;color:var(--mute)}
+.x{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;font-size:18px;color:var(--mute)}

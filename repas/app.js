@@ -13,29 +13,35 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(K))||{}}catch(e){retu
 const store=()=>{try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){return false}};
 const fmt=n=>Math.round(n).toLocaleString('fr-CA');
 const tot=d=>S.c[d].reduce((a,k)=>{a.c+=R[k].cal;a.p+=R[k].p;return a},{c:0,p:0});
+const has=d=>S.c[d].some(k=>k!=='no');
 const inShop=(d,j)=>!!S.sel[d]&&S.c[d][j]!=='no'&&!S.skip[d+'-'+j];
 const SH=['Déj','Dîner','Souper','Collation','Extra'];
 let tt;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
 const changed=()=>store();
-function render(){$('tR').setAttribute('aria-selected',S.t==='r');$('tG').setAttribute('aria-selected',S.t==='g');$('godTag').hidden=!S.dev;S.t==='g'?renderG():renderDay()}
+function render(){$('tR').setAttribute('aria-selected',S.t==='r');$('tG').setAttribute('aria-selected',S.t==='g');$('godTag').hidden=!S.dev;
+ DN.forEach((_,i)=>{if(S.sel[i]&&!has(i))delete S.sel[i]});
+ // Les 3 étapes en haut : 1 choisir, 2 cocher les jours, 3 épicerie.
+ {const nd=DN.some((_,i)=>S.sel[i]),st=S.t==='g'?(nd?3:2):1,any=S.c.some((_,i)=>has(i));
+ document.querySelectorAll('#steps li').forEach(li=>{const n=+li.dataset.s;li.className=n===st?'cur':((n===1&&any)||(n===2&&nd))?'ok':''})}
+ S.t==='g'?renderG():renderDay()}
 const recBox=r=>'<div class="rec"><h4>Pour 1 portion</h4><ul>'+r.i.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>Étapes</h4><ol>'+r.s.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>';
 const bar=(l,v,max,cls,unit)=>'<div class="meter"><div class="mt"><span>'+l+'</span><span><b>'+fmt(v)+unit+'</b> / '+fmt(max)+unit+'</span></div><div class="track"><div class="fill '+cls+'" style="width:'+Math.min(100,v/max*100)+'%"></div></div></div>';
 function renderDay(){
  const d=S.d,t=tot(d);
  let w='';
- if(t.c===0)w='Rien de choisi pour ce jour. Choisis juste les repas que tu vas manger.';
+ if(t.c===0)w='Rien de choisi pour ce jour. Ajoute juste les repas que tu vas manger.';
  else if(t.c<1800)w='Avec tes choix : '+fmt(t.c)+' cal et '+fmt(t.p)+' g de protéines. Il te reste '+fmt(1800-t.c)+' cal pour te rendre à 1 800.';
  else if(t.c>1950)w='T’es à '+fmt(t.c)+' cal : un peu haut. Une collation plus légère te ramène près de 1 800.';
- $('heroArea').innerHTML='<div class="days" id="days">'+DN.map((n,i)=>'<button data-d="'+i+'" aria-current="'+(i===d)+'" class="'+(S.sel[i]?'full':'')+'">'+n.slice(0,3)+'<small>'+(S.sel[i]?'à acheter':(tot(i).c?fmt(tot(i).c):'vide'))+'</small></button>').join('')+'</div>'+
- '<div class="hero"><div class="bar1"><div class="dname" style="flex:1">'+DN[d]+'</div><button class="ib" data-sd="'+d+'" aria-pressed="'+!!S.sel[d]+'">'+(S.sel[d]?'✓ Dans l’épicerie':'+ Épicerie')+'</button></div>'+bar('Calories du jour',t.c,T.cal,'','')+bar('Protéines du jour',t.p,T.p,'p',' g')+(w?'<div class="warn">'+w+'</div>':'')+'</div>';
+ $('heroArea').innerHTML='<div class="days" id="days">'+DN.map((n,i)=>'<button data-d="'+i+'" aria-current="'+(i===d)+'" class="'+(has(i)?'has':'')+'">'+n.slice(0,3)+'<small>'+(has(i)?fmt(tot(i).c):'vide')+'</small></button>').join('')+'</div>'+
+ '<div class="hero"><div class="dname">'+DN[d]+'</div>'+bar('Calories du jour',t.c,T.cal,'','')+bar('Protéines du jour',t.p,T.p,'p',' g')+(w?'<div class="warn">'+w+'</div>':'')+'</div>';
  const cur=$('days').querySelector('[aria-current=true]');
  if(cur){const box=$('days');box.scrollLeft=cur.offsetLeft-(box.clientWidth-cur.offsetWidth)/2}
- $('main').innerHTML='<p class="tip">Tout part vide : choisis juste ce que tu vas manger, en glissant les cartes. Mets le jour dans l’épicerie avec le bouton en haut, et retire un repas que tu manges ailleurs.</p>'+
- SL.map(([lab,opts],j)=>{const k=S.c[d][j],r=R[k],id=d+'-'+j,open=!!S.o[id]&&k!=='no',sk=!!S.skip[id];
-  const tg=(S.sel[d]&&k!=='no')?'<button class="tg" data-k="'+id+'" aria-pressed="'+!sk+'">'+(sk?'Pas acheté (je mange ailleurs)':'✓ Dans l’épicerie')+'</button>':'';
-  return '<article class="meal'+(j===4?' extra':'')+(sk&&S.sel[d]?' off':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+lab+(j<4?' · '+opts.length+' choix, glisse':'')+'</div><h3>'+r.n+'</h3>'+(k==='no'?'<div class="nums">'+(j===4?'Un extra si t’es sous 1 800 cal.':'Choisis-en un seulement si tu manges à ce moment-là.')+'</div>':'<div class="nums"><b>'+r.cal+'</b> cal · <b>'+r.p+' g</b> prot · '+r.tm+'</div>')+tg+'</div>'+(k==='no'?'':'<button class="open" data-o="'+id+'" aria-expanded="'+open+'">'+(open?'Fermer':'Voir la recette')+'</button>')+'</div>'+
-  '<div class="opts">'+opts.map(o=>'<button data-p="'+d+'|'+j+'|'+o+'" aria-pressed="'+(o===k)+'"><b>'+R[o].n+'</b>'+(o==='no'?'0 cal':R[o].cal+' cal · '+R[o].p+' g')+'</button>').join('')+'</div>'+
+ $('main').innerHTML='<p class="tip">Ajoute seulement les repas que tu vas manger. Le point vert sous un jour veut dire qu’il a des repas.</p>'+
+ SL.map(([lab,opts],j)=>{const k=S.c[d][j],r=R[k],id=d+'-'+j,open=!!S.o[id]&&k!=='no',pk=S.pk===id,L=lab.replace(' (optionnel)','');
+  if(k==='no')return '<article class="meal'+(j===4?' extra':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+L+'</div>'+(pk?'<div class="nums">Choisis un repas :</div>':'<button class="add" data-a="'+id+'">+ Ajouter '+(j===4?'un extra':'un '+L.toLowerCase())+'</button>')+'</div>'+(pk?'<button class="x" data-a="'+id+'" aria-label="Fermer">✕</button>':'')+'</div>'+
+   (pk?'<div class="pick">'+opts.filter(o=>o!=='no').map(o=>'<button data-p="'+d+'|'+j+'|'+o+'"><b>'+R[o].n+'</b><span>'+R[o].cal+' cal · '+R[o].p+' g prot · '+R[o].tm+'</span></button>').join('')+'</div>':'')+'</article>';
+  return '<article class="meal'+(j===4?' extra':'')+'"><div class="mrow"><div class="mx"><div class="slot">'+L+'</div><h3>'+r.n+'</h3><div class="nums"><b>'+r.cal+'</b> cal · <b>'+r.p+' g</b> prot · '+r.tm+'</div></div><button class="open" data-o="'+id+'" aria-expanded="'+open+'">'+(open?'Fermer':'Recette')+'</button><button class="x" data-p="'+d+'|'+j+'|no" aria-label="Enlever '+r.n+'">✕</button></div>'+
   (open?recBox(r):'')+'</article>'}).join('')+
  '<p class="foot">Chiffres approximatifs. Pèse-toi 1 fois par semaine, à jeun, pour voir si ça descend. Les recettes de ton menu sont aussi dans la page Recettes, en haut.</p>';
 }
@@ -47,11 +53,11 @@ function shop(){
   return [k,s]})]).filter(g=>g[1].length);
 }
 function renderG(){
- const L=shop(),all=L.flatMap(g=>g[1]),n=all.filter(x=>S.g[x[0]]).length,nm=S.c.reduce((a,day,d)=>a+day.filter((_,j)=>inShop(d,j)).length,0),nd=DN.filter((_,i)=>S.sel[i]).length;
- $('heroArea').innerHTML='<div class="hero"><div class="dname">Épicerie</div><p class="sub" style="margin:0 0 8px">Pour quels jours ?</p><div class="days" style="padding-top:0">'+DN.map((x,i)=>'<button data-sd="'+i+'" aria-current="'+!!S.sel[i]+'">'+x.slice(0,3)+'<small>'+(S.sel[i]?'✓':'+')+'</small></button>').join('')+'</div>'+(nd?bar('Dans le panier',n,all.length||1,'p',''):'')+'</div>';
- if(!nd){$('main').innerHTML='<p class="tip">Touche les jours pour lesquels tu vas faire l’épicerie, par exemple lundi, mardi et mercredi. Ta liste se calcule juste pour ces jours-là.</p>';return}
- $('main').innerHTML='<p class="tip">'+nm+' repas, 1 personne. Touche un repas pour l’enlever si tu manges ailleurs.</p>'+
- DN.map((x,d)=>S.sel[d]?'<div class="dayrow"><b>'+x+'</b><div class="tgs">'+S.c[d].map((k,j)=>k==='no'?'':'<button class="tg" data-k="'+d+'-'+j+'" aria-pressed="'+!S.skip[d+'-'+j]+'" title="'+R[k].n+'">'+SH[j]+'</button>').join('')+'</div></div>':'').join('')+
+ const L=shop(),all=L.flatMap(g=>g[1]),n=all.filter(x=>S.g[x[0]]).length,nm=S.c.reduce((a,day,d)=>a+day.filter((_,j)=>inShop(d,j)).length,0),nd=DN.filter((_,i)=>S.sel[i]).length,any=S.c.some((_,i)=>has(i));
+ $('heroArea').innerHTML='<div class="hero"><div class="dname">Épicerie</div><p class="sub" style="margin:0 0 8px">'+(any?'Touche les jours pour lesquels tu achètes. Les jours sans repas sont grisés.':'Choisis d’abord tes repas dans l’onglet Repas.')+'</p><div class="days" style="padding-top:0">'+DN.map((x,i)=>'<button data-sd="'+i+'" aria-current="'+!!S.sel[i]+'"'+(has(i)?'':' disabled')+'>'+x.slice(0,3)+'<small>'+(!has(i)?'vide':S.sel[i]?'✓':'+')+'</small></button>').join('')+'</div>'+(nd?bar('Dans le panier',n,all.length||1,'p',''):'')+'</div>';
+ if(!nd){$('main').innerHTML='<p class="tip">'+(any?'Touche les jours d’en haut, par exemple lundi, mardi et mercredi. Ta liste se calcule juste pour ces jours-là.':'Rien à acheter pour l’instant : ajoute des repas dans l’onglet Repas.')+'</p>';return}
+ $('main').innerHTML='<p class="tip">'+nm+' repas, 1 personne. Les repas cochés ✓ sont dans la liste. Touche un repas pour l’enlever si tu manges ailleurs.</p>'+
+ DN.map((x,d)=>S.sel[d]?'<div class="dayrow"><b>'+x+'</b><div class="tgs">'+S.c[d].map((k,j)=>k==='no'?'':'<button class="tg" data-k="'+d+'-'+j+'" aria-pressed="'+!S.skip[d+'-'+j]+'" aria-label="'+SH[j]+' : '+R[k].n+'">'+(S.skip[d+'-'+j]?'':'✓ ')+SH[j]+'</button>').join('')+'</div></div>':'').join('')+
  '<div class="gbar" style="margin-top:14px"><span></span><button class="pill" id="gClear">Tout décocher</button></div>'+
  (all.length?L.map(g=>'<section class="grp"><h2>'+g[0]+'</h2>'+g[1].map(([k,s])=>{const on=!!S.g[k];return '<label class="gi'+(on?' on':'')+'"><input type="checkbox" data-g="'+k+'"'+(on?' checked':'')+'><span>'+s+'</span></label>'}).join('')+'</section>').join(''):'<p class="tip">Aucun repas coché pour ces jours-là.</p>')+'<p class="foot">Sauvegarde automatique, et le bouton Sauvegarder en haut.</p>';
 }
@@ -59,10 +65,11 @@ function renderG(){
 const keep=f=>{const y=scrollY,xs=[...document.querySelectorAll('.opts,#days')].map(e=>e.scrollLeft);f();changed();render();[...document.querySelectorAll('.opts,#days')].forEach((e,i)=>{if(xs[i]!=null)e.scrollLeft=xs[i]});scrollTo(0,y)};
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const ds=t.dataset;
- if(ds.d!=null){S.d=+ds.d;changed();render();scrollTo({top:0,behavior:'smooth'})}
- else if(ds.sd!=null)keep(()=>{const i=ds.sd;if(S.sel[i])delete S.sel[i];else S.sel[i]=true})
+ if(ds.d!=null){S.d=+ds.d;S.pk=null;changed();render();scrollTo({top:0,behavior:'smooth'})}
+ else if(ds.sd!=null)keep(()=>{const i=ds.sd;if(!has(i))return;if(S.sel[i])delete S.sel[i];else S.sel[i]=true})
  else if(ds.k)keep(()=>{if(S.skip[ds.k])delete S.skip[ds.k];else S.skip[ds.k]=true})
- else if(ds.p)keep(()=>{const [d,j,o]=ds.p.split('|');S.c[d][j]=o})
+ else if(ds.a)keep(()=>{S.pk=S.pk===ds.a?null:ds.a})
+ else if(ds.p)keep(()=>{const [d,j,o]=ds.p.split('|');S.c[d][j]=o;S.pk=null;if(o==='no')delete S.o[d+'-'+j]})
  else if(ds.o)keep(()=>{S.o[ds.o]=!S.o[ds.o]})
  else if(t.id==='gClear'){S.g={};changed();render()}
 });
