@@ -19,3 +19,7 @@
 - Tout est sauvegardé par appareil/navigateur, pas synchronisé entre le téléphone et l'ordi.
 - Retiré : l'ancienne page « Dupes vs originaux » et son icône flacon (dans l'historique git, commit a6ab976).
   L'ancien outil `/dameur/` aussi (commit 2466197).
+
+## Suivi (hors de ce repo)
+
+Le lien « Suivi » du menu pointe vers l'artifact Claude « Suivi Coach » (https://claude.ai/artifact/Jo8KAyqgJQ3hpcY75VC1e9). Sa base de données : collection `jours` (un document par date AAAA-MM-JJ : seance, marche, pas, ressenti 1-5, poids, note) et document `reglages/plan` (debut = lundi de la semaine 1). Lecture et écriture réservées au propriétaire. Ne jamais mettre de jeton ou de clé dans le code de ce site.

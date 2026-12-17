@@ -5,8 +5,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.site{display:flex;gap:6px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--band)}
-.site a{color:#fff;text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif;padding:11px 14px;border-radius:99px;white-space:nowrap}
+.site{display:flex;gap:2px;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 10px 8px;background:var(--band)}
+.site a{color:#fff;text-decoration:none;font:600 15px/1 Inter,system-ui,sans-serif;padding:11px 10px;border-radius:99px;white-space:nowrap}
 .site a[aria-current=page]{background:var(--acc)}
 .top{background:var(--band);color:#fff;padding:8px 16px 22px}
 .wrap{max-width:720px;margin:0 auto}
